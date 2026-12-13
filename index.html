@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InterviewIQ</title>
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="index">
+  <header class="hero">
+    <h1 class="brand-hero">InterviewIQ</h1>
+    <p>Practise role-specific interviews, get instant AI feedback, and track your growth.</p>
+  </header>
+
+  <main class="container two-col">
+    
+    
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" id="tab-login" type="button">Login</button>
+        <button class="tab" id="tab-signup" type="button">Sign up</button>
+      </div>
+
+      <form id="login-form">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" required>
+        <button class="btn" type="submit">Login</button>
+        <p><button class="link-btn" id="forgot-link" type="button">Forgot password?</button></p>
+      </form>
+
+      <form id="signup-form" class="hidden">
+        <label for="signup-name">Name</label>
+        <input id="signup-name" type="text" required>
+        <label for="signup-email">Email</label>
+        <input id="signup-email" type="email" required>
+        <label for="signup-password">Password (min 6 characters)</label>
+        <input id="signup-password" type="password" minlength="6" required>
+        <button class="btn" type="submit">Create account</button>
+      </form>
+
+      <form id="forgot-form" class="hidden">
+        <p class="muted">Enter your email and we will send you a reset link.</p>
+        <label for="forgot-email">Email</label>
+        <input id="forgot-email" type="email" required>
+        <button class="btn" type="submit">Send reset link</button>
+        <p><button class="link-btn" id="back-login" type="button">Back to login</button></p>
+      </form>
+
+      <p id="msg" class="msg"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

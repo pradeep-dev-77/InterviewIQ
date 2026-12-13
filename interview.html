@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InterviewIQ</title>
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="interview">
+  <nav class="navbar" id="nav"></nav>
+
+  <main class="container">
+    <!-- Step 1: Unified Setup -->
+    <section id="setup" class="card">
+      <h2>Choose Practice Mode</h2>
+      <p class="muted">Select a classic mock interview or one of the timed assessment rounds.</p>
+
+      <div class="mode-grid" id="mode-grid">
+        <button type="button" class="mode-card active" data-mode="interview">
+          <span class="mode-title">Mock Interview</span>
+          <span class="mode-desc">Technical, HR, Mixed, or Resume-based Q&amp;A with voice &amp; STAR analysis.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="aptitude">
+          <span class="mode-title">Aptitude Round</span>
+          <span class="mode-desc">Timed MCQs across Quantitative, Logical Reasoning, Verbal, or Mixed.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="coding">
+          <span class="mode-title">Coding Round</span>
+          <span class="mode-desc">Timed multi-language coding challenge with sample &amp; hidden tests.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="communication">
+          <span class="mode-title">Communication Round</span>
+          <span class="mode-desc">4 timed speaking sections including live 45s Web Speech AI topic.</span>
+        </button>
+      </div>
+
+      <!-- Mode 1: Standard Interview -->
+      <form id="setup-form">
+        <div class="two-col">
+          <div>
+            <label for="role">Job role</label>
+            <input id="role" list="roles" placeholder="e.g. Python Developer" required>
+            <datalist id="roles">
+              <option value="Python Developer"><option value="Frontend Developer">
+              <option value="Backend Developer"><option value="Data Analyst">
+              <option value="Full Stack Developer"><option value="DevOps Engineer">
+            </datalist>
+          </div>
+          <div>
+            <label for="level">Level</label>
+            <select id="level">
+              <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="type">Interview type</label>
+            <select id="type">
+              <option>Technical</option><option>HR</option><option>Mixed</option>
+              <option value="Resume">Resume-based</option>
+            </select>
+          </div>
+          <div>
+            <label for="count">Number of questions</label>
+            <select id="count"><option>3</option><option selected>5</option><option>7</option></select>
+          </div>
+        </div>
+
+        <div id="resume-row" class="hidden">
+          <label for="resume-id">Which resume?</label>
+          <select id="resume-id"></select>
+          <p class="muted" id="resume-hint"></p>
+        </div>
+
+        <label class="check"><input type="checkbox" id="focus"> Focus on my weak skills</label>
+
+        <button class="btn" id="start-btn" type="submit">Generate questions</button>
+        <p id="setup-msg" class="msg"></p>
+      </form>
+
+      <!-- Mode 2: Aptitude Round -->
+      <form id="aptitude-form" class="hidden">
+        <div class="two-col">
+          <div>
+            <label for="apt-topic">Topic</label>
+            <select id="apt-topic">
+              <option>Quantitative</option>
+              <option>Logical Reasoning</option>
+              <option>Verbal</option>
+              <option>Mixed</option>
+            </select>
+          </div>
+          <div>
+            <label for="apt-diff">Difficulty</label>
+            <select id="apt-diff">
+              <option>Easy</option>
+              <option selected>Medium</option>
+              <option>Hard</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <label for="apt-count">Question count</label>
+            <select id="apt-count">
+              <option value="5" selected>5 Questions</option>
+              <option value="10">10 Questions</option>
+              <option value="15">15 Questions</option>
+            </select>
+          </div>
+          <div>
+            <label for="apt-time">Total time limit</label>
+            <select id="apt-time">
+              <option value="5">5 Minutes</option>
+              <option value="10" selected>10 Minutes</option>
+              <option value="15">15 Minutes</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" id="apt-start-btn" type="submit">Start Aptitude Round</button>
+        <p id="apt-setup-msg" class="msg"></p>
+      </form>
+
+      <!-- Mode 3: Coding Round -->
+      <form id="coding-round-form" class="hidden">
+        <div class="two-col">
+          <div>
+            <label for="cr-lang">Language</label>
+            <select id="cr-lang">
+              <option>Python</option>
+              <option>Java</option>
+              <option>C++</option>
+              <option>JavaScript</option>
+            </select>
+          </div>
+          <div>
+            <label for="cr-diff">Difficulty</label>
+            <select id="cr-diff">
+              <option>Easy</option>
+              <option selected>Medium</option>
+              <option>Hard</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <label for="cr-time">Time limit</label>
+            <select id="cr-time">
+              <option value="15">15 Minutes</option>
+              <option value="30" selected>30 Minutes</option>
+              <option value="45">45 Minutes</option>
+            </select>
+          </div>
+          <div>
+            <label for="cr-topic">Topic (optional)</label>
+            <input id="cr-topic" placeholder="e.g. arrays, dynamic programming, trees">
+          </div>
+        </div>
+        <button class="btn" id="cr-start-btn" type="submit">Start Coding Round</button>
+        <p id="cr-setup-msg" class="msg"></p>
+      </form>
+
+      <!-- Mode 4: Communication Round -->
+      <form id="comm-form" class="hidden">
+        <div class="two-col">
+          <div>
+            <label for="comm-role">Target role (optional)</label>
+            <input id="comm-role" placeholder="e.g. Software Engineer" value="Software Engineer">
+          </div>
+          <div>
+            <label for="comm-level">Level</label>
+            <select id="comm-level">
+              <option>Beginner</option>
+              <option selected>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </div>
+        </div>
+        <div class="info-box">
+          <b>4 Timed Sections:</b>
+          Section A (60s Self-Introduction) &bull;
+          Section B (90s Situational / HR) &bull;
+          Section C (90s Opinion Topic) &bull;
+          Section D (45s AI Speaking Topic via Microphone Speech-to-Text).
+        </div>
+        <button class="btn" id="comm-start-btn" type="submit">Start Communication Round</button>
+        <p id="comm-setup-msg" class="msg"></p>
+      </form>
+    </section>
+
+    <!-- Standard Interview Stage -->
+    <section id="questions" class="hidden">
+      <h2 id="q-title"></h2>
+      <p class="muted">Tip: use <b>Speak answer</b> to answer by voice (Chrome or Edge). You can edit the text afterwards.</p>
+      <div id="q-list"></div>
+      <button class="btn" id="submit-btn" type="button">Submit for evaluation</button>
+      <p id="submit-msg" class="msg"></p>
+    </section>
+    <section id="results" class="hidden"></section>
+
+    <!-- Aptitude Round Stage -->
+    <section id="aptitude-stage" class="hidden">
+      <div class="card">
+        <div class="round-header">
+          <div>
+            <span class="tag" id="apt-badge"></span>
+            <h2 id="apt-title">Aptitude Assessment</h2>
+            <div class="muted" id="apt-progress-label"></div>
+          </div>
+          <div id="apt-timer-mount"></div>
+        </div>
+        <div class="q-nav" id="apt-nav"></div>
+        <div id="apt-q-card"></div>
+        <div class="btn-row" style="justify-content:space-between; margin-top:1.1rem">
+          <div class="btn-row">
+            <button class="btn secondary" id="apt-prev-btn" type="button">Previous</button>
+            <button class="btn secondary" id="apt-next-btn" type="button">Next</button>
+          </div>
+          <button class="btn" id="apt-submit-btn" type="button">Submit Aptitude Round</button>
+        </div>
+        <p id="apt-msg" class="msg"></p>
+      </div>
+    </section>
+    <section id="aptitude-results" class="hidden"></section>
+
+    <!-- Coding Round Stage -->
+    <section id="coding-stage" class="hidden">
+      <div class="card">
+        <div class="round-header">
+          <div>
+            <span class="tag" id="cr-badge-lang"></span>
+            <span class="tag" id="cr-badge-diff"></span>
+            <span class="tag" id="cr-badge-topic"></span>
+            <h2 id="cr-title"></h2>
+          </div>
+          <div id="cr-timer-mount"></div>
+        </div>
+        <div class="problem-text" id="cr-desc"></div>
+        <div id="cr-constraints-wrap" class="hidden">
+          <h4 style="margin-top:1rem">Constraints</h4>
+          <div class="constraints-box" id="cr-constraints"></div>
+        </div>
+        <h4 style="margin-top:1rem">Examples</h4>
+        <div id="cr-examples"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem">
+          <label for="cr-code" style="margin:0">Your Solution (<span id="cr-lang-display"></span>)</label>
+          <span class="muted" id="cr-runner-hint"></span>
+        </div>
+        <div style="margin-top:.6rem">
+          <textarea id="cr-code" class="code-editor" rows="15" spellcheck="false"></textarea>
+        </div>
+        <div class="btn-row" style="margin-top:.9rem">
+          <button class="btn" id="cr-run-btn" type="button">Run Sample Tests</button>
+          <button class="btn secondary" id="cr-submit-btn" type="button">Submit Solution</button>
+          <button class="btn secondary" id="cr-back-btn" type="button">Back to Setup</button>
+        </div>
+        <p id="cr-msg" class="msg"></p>
+        <div id="cr-run-out"></div>
+      </div>
+
+      <div id="cr-result"></div>
+    </section>
+
+    <!-- Communication Round Stage -->
+    <section id="comm-stage" class="hidden">
+      <div class="card">
+        <div class="round-header">
+          <div>
+            <span class="tag" id="comm-sec-badge"></span>
+            <h2 id="comm-sec-title"></h2>
+          </div>
+          <div id="comm-timer-mount"></div>
+        </div>
+        <div class="step-pills" id="comm-steps"></div>
+        <div id="comm-speech-warn" class="warn-box hidden"></div>
+        <div class="comm" style="margin-bottom:1rem">
+          <h4>Prompt</h4>
+          <p id="comm-prompt" style="margin:0"></p>
+        </div>
+
+        <label for="comm-transcript">Your Response Transcript</label>
+        <textarea id="comm-transcript" rows="6" placeholder="Click Start to begin the timer and speak (or type your response)..."></textarea>
+        <div class="btn-row" style="margin-top:.8rem">
+          <button class="btn" id="comm-sec-start-btn" type="button">Start</button>
+          <button class="btn secondary hidden" id="comm-sec-restart-btn" type="button">Restart</button>
+          <button class="btn secondary" id="comm-sec-mic-btn" type="button">Speak (Mic)</button>
+          <button class="btn" id="comm-sec-submit-btn" type="button">Submit Section</button>
+          <button class="btn secondary" id="comm-finish-btn" type="button">Finish Round</button>
+          <span class="mic-status" id="comm-mic-status"></span>
+        </div>
+        <p id="comm-msg" class="msg"></p>
+      </div>
+      <div id="comm-sec-feedback"></div>
+    </section>
+    <section id="comm-results" class="hidden"></section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

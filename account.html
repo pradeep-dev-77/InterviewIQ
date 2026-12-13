@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InterviewIQ</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+</head>
+<body data-page="account">
+  <nav class="navbar" id="nav"></nav>
+  <main class="container" style="max-width:520px">
+    <section class="card">
+      <h2>Change password</h2>
+      <form id="pw-form">
+        <label for="cur-pw">Current password</label>
+        <input id="cur-pw" type="password" required>
+        <label for="new-pw">New password (min 6 characters)</label>
+        <input id="new-pw" type="password" minlength="6" required>
+        <button class="btn" type="submit">Change password</button>
+      </form>
+      <p id="msg" class="msg"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InterviewIQ</title>
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="dashboard">
+  <nav class="navbar" id="nav"></nav>
+
+  <main class="container">
+    <div class="grid">
+      <div class="card stat"><div class="num" id="stat-avg">-</div><div class="muted">Overall average (/10)</div></div>
+      <div class="card stat"><div class="num" id="stat-count">-</div><div class="muted">Rounds completed</div></div>
+      <div class="card stat"><div class="num" id="stat-coding">-</div><div class="muted">Coding average (/10)</div></div>
+      <div class="card stat"><div class="num" id="stat-aptitude">-</div><div class="muted">Aptitude average (/10)</div></div>
+      <div class="card stat"><a class="btn" href="interview.html" style="margin-top:0">+ New Round</a></div>
+    </div>
+
+    <div class="two-col">
+      <section class="card"><h3>Score over time</h3><div class="chart-box"><canvas id="trend-chart"></canvas></div><p class="muted" id="trend-note"></p></section>
+      <section class="card"><h3>Skills</h3><div class="chart-box"><canvas id="skill-chart"></canvas></div><p class="muted" id="skill-note"></p></section>
+    </div>
+
+    <div class="two-col">
+      <section class="card"><h3>Answer quality</h3><div id="categories"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line med"></div><div class="skeleton skeleton-line short"></div></div></section>
+      <section class="card">
+        <h3>Skill-wise scores</h3><div id="skills"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line med"></div></div>
+        <div id="weak-box"></div>
+      </section>
+    </div>
+
+    <div class="two-col">
+      <section class="card"><h3>Communication &amp; Voice</h3><div id="comm"><div class="skeleton skeleton-line med"></div></div><a class="btn small secondary" href="interview.html?mode=communication">Start communication round</a></section>
+      <section class="card"><h3>Coding practice</h3><div id="coding"><div class="skeleton skeleton-line med"></div></div><a class="btn small secondary" href="interview.html?mode=coding">Start coding round</a></section>
+    </div>
+
+    <section class="card">
+      <h3>Your personal study plan</h3>
+      <p class="muted">The AI looks at your weak skills and builds a 7-day plan.</p>
+      <button class="btn" id="plan-btn" type="button">Generate study plan</button>
+      <p id="plan-msg" class="msg"></p>
+      <div id="plan"></div>
+    </section>
+
+    <section class="card">
+      <h3>Recent rounds</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Role / Topic</th><th>Level</th><th>Type</th><th>Score</th><th></th></tr></thead>
+          <tbody id="recent"><tr><td colspan="6"><div class="skeleton skeleton-line"></div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InterviewIQ</title>
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="coding">
+  <nav class="navbar" id="nav"></nav>
+
+  <main class="container">
+    <section class="card" id="cp-setup">
+      <h2>Coding Practice Round</h2>
+      <p class="muted">Choose your language, difficulty, and time limit. Run executes sample tests; Submit runs hidden tests with AI code review.</p>
+      <form id="cp-form">
+        <div class="two-col">
+          <div>
+            <label for="cp-lang">Language</label>
+            <select id="cp-lang">
+              <option>Python</option>
+              <option>Java</option>
+              <option>C++</option>
+              <option>JavaScript</option>
+            </select>
+          </div>
+          <div>
+            <label for="cp-level">Difficulty</label>
+            <select id="cp-level">
+              <option>Easy</option>
+              <option selected>Medium</option>
+              <option>Hard</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <label for="cp-time">Time Limit</label>
+            <select id="cp-time">
+              <option value="15">15 Minutes</option>
+              <option value="30" selected>30 Minutes</option>
+              <option value="45">45 Minutes</option>
+            </select>
+          </div>
+          <div>
+            <label for="cp-topic">Topic (optional)</label>
+            <input id="cp-topic" placeholder="e.g. strings, arrays, recursion">
+          </div>
+        </div>
+        <button class="btn" id="cp-btn" type="submit">Start Coding Problem</button>
+      </form>
+      <p id="cp-msg" class="msg"></p>
+    </section>
+
+    <section id="problem" class="hidden">
+      <div class="card">
+        <div class="round-header">
+          <div>
+            <span class="tag" id="p-lang"></span>
+            <span class="tag" id="p-level"></span>
+            <span class="tag" id="p-topic"></span>
+            <h2 id="p-title"></h2>
+          </div>
+          <div id="p-timer-mount"></div>
+        </div>
+        <div class="problem-text" id="p-desc"></div>
+        <div id="p-constraints-wrap" class="hidden">
+          <h4 style="margin-top:1rem">Constraints</h4>
+          <div class="constraints-box" id="p-constraints"></div>
+        </div>
+        <h4 style="margin-top:1rem">Examples</h4>
+        <div id="p-examples"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem">
+          <label for="code" style="margin:0">Your Solution (<span id="p-lang-display">Python</span>)</label>
+          <span class="muted" id="p-runner-hint"></span>
+        </div>
+        <div style="margin-top:.6rem">
+          <textarea id="code" class="code-editor" rows="15" spellcheck="false"></textarea>
+        </div>
+        <div class="btn-row" style="margin-top:.9rem">
+          <button class="btn" id="run-btn" type="button">Run Sample Tests</button>
+          <button class="btn secondary" id="submit-code-btn" type="button">Submit Solution</button>
+          <button class="btn secondary" id="new-problem-btn" type="button">New Problem</button>
+        </div>
+        <p id="code-msg" class="msg"></p>
+        <div id="run-out"></div>
+      </div>
+
+      <div id="code-result"></div>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
