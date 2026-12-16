@@ -18,7 +18,7 @@ from routes.aptitude import aptitude_bp
 from routes.communication import communication_bp
 from routes.copilot import copilot_bp
 
-FRONTEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend"))
+FRONTEND_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
 def _create_tables():
